@@ -15,5 +15,5 @@ RULE-SET,https://raw.githubusercontent.com/yongnote/surge-rules/main/sr_ad_only.
 
 # Wallstreetcn ads; HTTPS decryption for api.wallstreetcn.com is opt-in in the profile.
 ^https?:\/\/api\.wallstreetcn\.com\/apiv\d+\/advertising\/ _ reject
-# Wallstreetcn ad materials on the API host; enable MITM for api-one-wscn.awtmt.com in the profile.
-^https?:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ads\/[0-9]+\/materials\/?(?:[?#]|$) _ reject
+# Wallstreetcn ad list and materials on the API host; enable MITM for api-one-wscn.awtmt.com in the profile.
+^https?:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ads(?:\/[0-9]+\/materials)?\/?(?:[?#]|$) _ reject

@@ -85,7 +85,7 @@ class ConvertTests(unittest.TestCase):
         ):
             self.assertIsNone(re.search(pattern, url), url)
 
-    def test_wallstreetcn_alternate_host_matches_only_ad_materials(self):
+    def test_wallstreetcn_alternate_host_matches_only_ad_list_and_materials(self):
         rules = [
             line.split()
             for line in module_text().split("[URL Rewrite]\n", 1)[1].splitlines()
@@ -96,12 +96,16 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual((replacement, action), ("_", "reject"))
         base = "https://api-one-wscn.awtmt.com"
         for path in (
+            "/apiv1/advertising/ads",
+            "/apiv1/advertising/ads?k=1",
             "/apiv1/advertising/ads/13424/materials",
             "/apiv1/advertising/ads/123/materials/?k=1",
         ):
             self.assertIsNotNone(re.search(pattern, base + path), path)
         for url in (
             base + "/apiv1/content/lives",
+            base + "/apiv1/kvconfig/items/tabbarconfig1",
+            base + "/apiv1/advertising/ads_extra",
             base + "/apiv1/advertising/ads/13424/materials_extra",
             base + "/apiv1/advertising/ads/no/materials",
             base + ".example/apiv1/advertising/ads/13424/materials",
