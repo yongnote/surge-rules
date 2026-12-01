@@ -85,6 +85,30 @@ class ConvertTests(unittest.TestCase):
         ):
             self.assertIsNone(re.search(pattern, url), url)
 
+    def test_wallstreetcn_alternate_host_matches_only_ad_materials(self):
+        rules = [
+            line.split()
+            for line in module_text().split("[URL Rewrite]\n", 1)[1].splitlines()
+            if not line.startswith("#") and "api-one-wscn\\.awtmt\\.com" in line
+        ]
+        self.assertEqual(len(rules), 1)
+        pattern, replacement, action = rules[0]
+        self.assertEqual((replacement, action), ("_", "reject"))
+        base = "https://api-one-wscn.awtmt.com"
+        for path in (
+            "/apiv1/advertising/ads/13424/materials",
+            "/apiv1/advertising/ads/123/materials/?k=1",
+        ):
+            self.assertIsNotNone(re.search(pattern, base + path), path)
+        for url in (
+            base + "/apiv1/content/lives",
+            base + "/apiv1/advertising/ads/13424/materials_extra",
+            base + "/apiv1/advertising/ads/no/materials",
+            base + ".example/apiv1/advertising/ads/13424/materials",
+            "https://wpimg-wscn.awtmt.com/apiv1/advertising/ads/13424/materials",
+        ):
+            self.assertIsNone(re.search(pattern, url), url)
+
     def test_order_and_comments(self):
         result = self.convert_rules(
             "DOMAIN-SUFFIX,first.example,REJECT",

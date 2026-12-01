@@ -24,7 +24,7 @@
 
 ## 华尔街见闻 App 开屏广告
 
-自动更新版用 URL Rewrite 拦截 `api.wallstreetcn.com` 下的 `/apiv数字/advertising/` 广告路径，不封锁整个域名。更新已安装的模块后，在自己的 Surge 配置中开启 HTTPS 解密、信任 Surge 证书，并将 `api.wallstreetcn.com` 加入解密主机列表。模块不会自动启用解密或添加主机。重启 App 后可在「最近请求」中检查 `advertising` 是否命中拒绝。规则由转换脚本保留；未经当前 iOS 客户端实测。
+自动更新版在 `api.wallstreetcn.com` 仅拦截 `/apiv数字/advertising/`，在 `api-one-wscn.awtmt.com` 仅拦截 `/apiv1/advertising/ads/数字/materials`，不封锁整个 API 域名或图片域名。更新已安装的模块后，在自己的 Surge 配置中开启 HTTPS 解密、信任 Surge 证书，并将实际出现的 API 主机加入解密主机列表；如果只看到 `api-one-wscn.awtmt.com`，只需添加这个主机。模块不会自动启用解密或添加主机。重启 App 后可在「最近请求」中检查 `advertising` 是否命中拒绝。规则由转换脚本保留；未经当前 iOS 客户端实测。
 
 ## 内联版（静态）
 

@@ -40,6 +40,8 @@ def module_text():
         f"{zhihu_rules}"
         "\n# Wallstreetcn ads; HTTPS decryption for api.wallstreetcn.com is opt-in in the profile.\n"
         r"^https?:\/\/api\.wallstreetcn\.com\/apiv\d+\/advertising\/ _ reject" "\n"
+        "# Wallstreetcn ad materials on the API host; enable MITM for api-one-wscn.awtmt.com in the profile.\n"
+        r"^https?:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ads\/[0-9]+\/materials\/?(?:[?#]|$) _ reject" "\n"
     )
 
 
