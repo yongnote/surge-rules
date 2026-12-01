@@ -38,6 +38,8 @@ def module_text():
         "\n[URL Rewrite]\n"
         "# Zhihu launch ads; HTTPS decryption for api.zhihu.com is opt-in in the profile.\n"
         f"{zhihu_rules}"
+        "\n# Wallstreetcn ads; HTTPS decryption for api.wallstreetcn.com is opt-in in the profile.\n"
+        r"^https?:\/\/api\.wallstreetcn\.com\/apiv\d+\/advertising\/ _ reject" "\n"
     )
 
 

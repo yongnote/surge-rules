@@ -22,6 +22,10 @@
 
 自动更新版只对知乎主 API 下的两个开屏广告路径做 URL Rewrite 拦截，不拦整个域名、首页、回答或信息流。要让规则生效，需在自己的 Surge 配置中启用 HTTPS 解密，并将 `api.zhihu.com` 加入解密主机列表。模块不会替用户开启解密或添加主机。仅在需要时为该主机开启，无需添加通配符；如遇证书校验或正常功能异常，移除该解密主机即可。
 
+## 华尔街见闻 App 开屏广告
+
+自动更新版用 URL Rewrite 拦截 `api.wallstreetcn.com` 下的 `/apiv数字/advertising/` 广告路径，不封锁整个域名。更新已安装的模块后，在自己的 Surge 配置中开启 HTTPS 解密、信任 Surge 证书，并将 `api.wallstreetcn.com` 加入解密主机列表。模块不会自动启用解密或添加主机。重启 App 后可在「最近请求」中检查 `advertising` 是否命中拒绝。规则由转换脚本保留；未经当前 iOS 客户端实测。
+
 ## 内联版（静态）
 
 `sr_ad_only_inline.sgmodule` 是拆分为外部规则集之前的独立模块。规则直接写在 `[Rule]` 内，只去掉了 `ogads-pa.googleapis.com` 的拦截；不随每周任务更新。需要使用时，在 Surge 里与自动更新版二选一，不要同时启用。内联规则较多，载入可能较慢。

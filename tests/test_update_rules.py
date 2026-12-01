@@ -46,7 +46,7 @@ class ConvertTests(unittest.TestCase):
         rules = [
             line.split()
             for line in module_text().split("[URL Rewrite]\n", 1)[1].splitlines()
-            if line and not line.startswith("#")
+            if line and "api\\.zhihu\\.com" in line
         ]
         self.assertEqual(len(rules), 2)
         for _, replacement, action in rules:
@@ -66,6 +66,24 @@ class ConvertTests(unittest.TestCase):
             "https://api-zhihu.com/commercial_api/launch_v2",
         ):
             self.assertFalse(any(re.search(pattern, url) for pattern, _, _ in rules), url)
+
+    def test_wallstreetcn_rewrite_matches_only_advertising_paths(self):
+        rules = [
+            line.split()
+            for line in module_text().split("[URL Rewrite]\n", 1)[1].splitlines()
+            if line and "api\\.wallstreetcn\\.com" in line
+        ]
+        self.assertEqual(len(rules), 1)
+        pattern, replacement, action = rules[0]
+        self.assertEqual((replacement, action), ("_", "reject"))
+        self.assertIsNotNone(re.search(pattern, "https://api.wallstreetcn.com/apiv1/advertising/foo"))
+        self.assertIsNotNone(re.search(pattern, "https://api.wallstreetcn.com/apiv10/advertising/bar?a=1"))
+        for url in (
+            "https://api.wallstreetcn.com/apiv1/content/lives",
+            "https://api.wallstreetcn.com/apiv1/advertising_other/foo",
+            "https://api.wallstreetcn.com.example/apiv1/advertising/foo",
+        ):
+            self.assertIsNone(re.search(pattern, url), url)
 
     def test_order_and_comments(self):
         result = self.convert_rules(
